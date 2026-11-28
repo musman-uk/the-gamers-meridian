@@ -27,7 +27,7 @@ A simplified view of how the website is being developed:
 
 | Stage         | Location                | Purpose                                                |
 |---------------|-------------------------|--------------------------------------------------------|
-| Author        | `src/data/` & `src/`    | Content, 3D scenes, and UI components are developed    |
+| Write         | `src/data/` & `src/`    | Content, 3D scenes, and UI components are developed    |
 | Build         | `vite.config.js`        | Vite bundles scripts, textures, and Tailwind styles    |
 | Automate      | `.github/workflows/`    | Actions workflow compiles code upon manual dispatch    |
 | Deploy        | GitHub Pages            | Production build output served directly to the web     |
