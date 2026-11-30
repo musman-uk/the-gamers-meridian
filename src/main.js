@@ -14,7 +14,7 @@ try {
 
   function resolvePhoto(gameId, photoPath) {
     if (!photoPath) {
-      return `${import.meta.env.BASE_URL}textures/default-dispatch.jpg`;
+      return '';
     }
     if (photoPath.startsWith('http://') || photoPath.startsWith('https://')) {
       return photoPath;
@@ -22,7 +22,7 @@ try {
     const cleanPath = photoPath.startsWith('/') ? photoPath.slice(1) : photoPath;
     const localKey = `./data/games/${gameId}/${cleanPath}`;
 
-    return imageModules[localKey] || `${import.meta.env.BASE_URL}textures/default-dispatch.jpg`;
+    return imageModules[localKey] || '';
   }
 
   const allLocations = gamesCatalog.flatMap(game =>

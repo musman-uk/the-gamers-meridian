@@ -1,10 +1,9 @@
 import { SoundFX } from './sound.js';
 
 const STORAGE_KEY_PINNED = 'gp_pinned_locations_v1';
-const FALLBACK_PHOTO = `${import.meta.env.BASE_URL}textures/default-dispatch.jpg`;
 
 function resolvePhotoUrl(photo) {
-  if (!photo) return FALLBACK_PHOTO;
+  if (!photo) return '';
   if (/^(https?:|data:|blob:)/i.test(photo) || photo.startsWith('/')) return photo;
   const cleanPath = photo.replace(/^\.?\//, '');
   return `${import.meta.env.BASE_URL}${cleanPath}`;
@@ -21,6 +20,7 @@ let utcTimer = null;
 let pinnedIds = new Set();
 let allTopLevelLocIds = [];
 let cardPointerDownPos = { x: 0, y: 0 };
+let closeResetTimer = null;
 
 function loadPinPreferences(allIds) {
   allTopLevelLocIds = allIds;
@@ -389,6 +389,10 @@ function buildTravelJournalDrawer(gamesCatalog, onFlyToLocation) {
 }
 
 export function openPostcardModal(loc, subId = null) {
+  if (closeResetTimer) {
+    clearTimeout(closeResetTimer);
+    closeResetTimer = null;
+  }
   currentActiveLoc = loc;
   lastFocusedBeforeModal = document.activeElement;
   if (setGlobeModalStateRef) setGlobeModalStateRef(true);
@@ -479,11 +483,30 @@ function switchSubTab(subId) {
 
 function renderCardData(data) {
   const frontImg = document.getElementById('pcFrontImg');
-  frontImg.onerror = () => {
-    frontImg.onerror = null;
-    frontImg.src = FALLBACK_PHOTO;
-  };
-  frontImg.src = resolvePhotoUrl(data.photo);
+  const resolvedSrc = resolvePhotoUrl(data.photo);
+
+  frontImg.onload = null;
+  frontImg.onerror = null;
+  frontImg.style.opacity = '0';
+
+  if (resolvedSrc) {
+    frontImg.onload = () => {
+      frontImg.style.opacity = '1';
+    };
+    frontImg.onerror = () => {
+      frontImg.onload = null;
+      frontImg.onerror = null;
+      frontImg.style.opacity = '0';
+      frontImg.removeAttribute('src');
+    };
+    frontImg.src = resolvedSrc;
+    if (frontImg.complete && frontImg.naturalWidth > 0) {
+      frontImg.style.opacity = '1';
+    }
+  } else {
+    frontImg.removeAttribute('src');
+  }
+
   frontImg.title = data.photoCredit ? `Photo: ${data.photoCredit}` : '';
 
   const creditEl = document.getElementById('pcPhotoCredit');
@@ -554,5 +577,16 @@ function closePostcardModal() {
   }
 
   if (setGlobeModalStateRef) setGlobeModalStateRef(false);
-  setTimeout(() => card.classList.remove('rotate-y-180'), 300);
+  if (closeResetTimer) clearTimeout(closeResetTimer);
+  closeResetTimer = setTimeout(() => {
+    card.classList.remove('rotate-y-180');
+    const frontImg = document.getElementById('pcFrontImg');
+    if (frontImg) {
+      frontImg.onload = null;
+      frontImg.onerror = null;
+      frontImg.style.opacity = '0';
+      frontImg.removeAttribute('src');
+    }
+    closeResetTimer = null;
+  }, 300);
 }
