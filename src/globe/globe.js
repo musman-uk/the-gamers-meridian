@@ -21,6 +21,7 @@ let globeMode = 'drift'; // 'drift' (Classic) | 'realtime' (Live)
 let lastSolarUpdate = 0;
 let mastheadEl = null;
 let isMastheadHidden = false;
+let activePrewarmImg = null;
 
 const UK_WESTWARD_NUDGE_DEG = 7.25;
 const INITIAL_CAMERA_ELEVATION_DEG = 21.5;
@@ -29,6 +30,16 @@ const INITIAL_CAMERA_ELEVATION_DEG = 21.5;
 const UK_CENTER_ROTATION_Y = -Math.PI / 2 - THREE.MathUtils.degToRad(UK_WESTWARD_NUDGE_DEG);
 const CLASSIC_TILT_RAD = THREE.MathUtils.degToRad(-23.44);
 const INITIAL_CAMERA_ELEVATION_RAD = THREE.MathUtils.degToRad(INITIAL_CAMERA_ELEVATION_DEG);
+
+function prewarmLocationPhoto(photoUrl) {
+  if (!photoUrl) return;
+  const img = new Image();
+  activePrewarmImg = img;
+  img.src = photoUrl;
+  if (typeof img.decode === 'function') {
+    img.decode().catch(() => {});
+  }
+}
 
 function getHomeDistance() {
   const aspect = window.innerWidth / window.innerHeight;
@@ -541,6 +552,8 @@ export function flyToAndOpenLocation(locId, subId = null, callback = null) {
   const subLoc = effectiveSubId && loc.subLocations
     ? loc.subLocations.find(s => s.id === effectiveSubId)
     : null;
+
+  prewarmLocationPhoto(subLoc?.photo || loc.photo);
 
   const targetCoords = (subLoc && subLoc.coordinates) ? subLoc.coordinates : loc.coordinates;
 
