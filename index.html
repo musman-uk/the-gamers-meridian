@@ -114,10 +114,13 @@
         </p>
       </div>
 
-      <div class="mt-8 pt-3.5 border-t border-dashed border-amber-400/30 flex justify-end items-center">
+      <div class="mt-8 pt-3.5 border-t border-dashed border-amber-400/30 flex flex-col items-end">
         <a href="https://github.com/musman-uk" target="_blank" rel="noopener noreferrer" class="text-[#f3dfa2] hover:text-[#fde68a] hover:underline underline-offset-4 font-bold font-handwriting text-lg tracking-wide transition-colors">
           Mohammed Usman
         </a>
+        <span class="mt-6 text-[9px] font-mono text-[#f3dfa2]/40 tracking-wider select-none">
+          © Mohammed Usman
+        </span>
       </div>
     </div>
   </div>
@@ -141,20 +144,24 @@
 
           <!-- Front of Postcard -->
           <div class="absolute inset-0 w-full h-full backface-hidden bg-slate-900 rounded-md border-4 border-[#f8f3e6]/95 overflow-hidden flex flex-col justify-between p-3 sm:p-5 shadow-2xl">
-            <div class="relative w-full h-full rounded-sm overflow-hidden group">
-              <img id="pcFrontImg" src="" alt="Location view" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent"></div>
+            <div class="relative w-full h-full rounded-sm overflow-hidden border border-amber-400/20 bg-slate-900 group">
+              <div class="absolute inset-0 flex items-center justify-center pointer-events-none select-none" aria-hidden="true">
+                <i class="fa-regular fa-compass text-6xl sm:text-7xl text-amber-200/10"></i>
+              </div>
 
-              <div id="pcGameBadge" class="absolute top-3 left-3 bg-slate-950/85 backdrop-blur-md px-3 py-1 rounded-sm border border-amber-400/30 text-[10px] font-mono font-semibold tracking-wide journal-accent">
+              <img id="pcFrontImg" src="" alt="Location view" class="relative z-[1] w-full h-full object-cover transition-[opacity,transform] duration-300 ease-out group-hover:scale-105">
+              <div class="absolute inset-0 z-[2] bg-gradient-to-t from-slate-950/90 via-slate-950/20 to-transparent"></div>
+
+              <div id="pcGameBadge" class="absolute top-3 left-3 z-[3] bg-slate-950/85 backdrop-blur-md px-3 py-1 rounded-sm border border-amber-400/30 text-[10px] font-mono font-semibold tracking-wide journal-accent">
                 Game Title
               </div>
 
-              <div class="absolute top-3 right-3 bg-[#f8f3e6]/95 text-slate-900 px-2.5 py-1 rounded-sm shadow-lg border border-amber-900/25 flex items-center gap-2">
+              <div class="absolute top-3 right-3 z-[3] bg-[#f8f3e6]/95 text-slate-900 px-2.5 py-1 rounded-sm shadow-lg border border-amber-900/25 flex items-center gap-2">
                 <i class="fa-solid fa-stamp text-red-800 text-xs"></i>
                 <span id="pcFrontLocation" class="text-[10px] font-bold tracking-wide font-postcard-type">Dispatch Location</span>
               </div>
 
-              <div class="absolute bottom-4 left-4 right-4">
+              <div class="absolute bottom-4 left-4 right-4 z-[3]">
                 <h2 id="pcTitle" class="text-2xl sm:text-4xl font-black font-cinzel text-[#f8f3e6] tracking-tight drop-shadow-md">Location</h2>
                 <p id="pcTagline" class="text-xs sm:text-sm text-amber-100/90 font-postcard-type italic drop-shadow mt-0.5">Archival View</p>
               </div>
