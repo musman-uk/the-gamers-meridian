@@ -715,3 +715,56 @@ html, body {
 .theme-u2 .card-header-bar { border-color: #0f766e !important; }
 .theme-u2 .card-seal { border-color: #0f766e !important; color: #0f766e !important; }
 .theme-u2 .card-stamp-bg { background: #0f766e !important; }
+
+/* Phone Landscape (Mobile & Desktop-Mode Viewports) */
+@media (orientation: landscape) and (max-height: 560px) {
+  .atlas-masthead {
+    top: 0.45rem;
+  }
+
+  .atlas-title {
+    font-size: clamp(1.05rem, 2vw, 1.2rem);
+  }
+
+  .meridian-axis::before {
+    height: 4px;
+  }
+
+  .meridian-axis::after {
+    height: 6px;
+  }
+
+  .journal-toggle-btn {
+    top: 4rem;
+  }
+
+  .stamp-sheet-card {
+    max-height: 90dvh;
+    overflow-y: auto;
+    padding-top: 1.25rem;
+    padding-bottom: 1.1rem;
+  }
+
+  #postcardModal {
+    padding: 0.5rem 1rem;
+  }
+
+  #postcardWrapper {
+    max-width: min(48rem, calc((100dvh - 4.25rem) * 1.6));
+  }
+
+  .postcard-stage {
+    min-height: 0;
+    max-height: calc(100dvh - 4.25rem);
+  }
+
+  #postcardBack {
+    border-width: 4px;
+    padding: 0.625rem 0.875rem;
+  }
+
+  #postcardBack #pcQuote {
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+}
