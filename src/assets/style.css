@@ -91,7 +91,6 @@ html, body {
 }
 
 .stamp-sheet-card {
-  max-height: calc(100dvh - 1.5rem);
   background: linear-gradient(180deg, #162642 0%, #0d1629 100%);
   border: 2px dashed rgba(212, 175, 55, 0.62);
   border-radius: 3px;
@@ -739,32 +738,41 @@ html, body {
     top: 4rem;
   }
 
-  .stamp-sheet-card {
-    max-height: calc(100dvh - 1.5rem);
-    padding-top: 1.125rem;
-    padding-bottom: 1rem;
+ .stamp-sheet-card {
+    max-height: 92dvh;
+    overflow-y: auto;
+    padding: 1rem 1.5rem 0.85rem;
   }
 
   .stamp-sheet-card > div:first-child {
-    padding-bottom: 0.625rem;
-    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.65rem;
+  }
+
+  .stamp-sheet-card h2 {
+    font-size: 1.15rem;
   }
 
   .stamp-sheet-card > div:nth-child(2) {
-    line-height: 1.5;
+    font-size: 0.72rem;
+    line-height: 1.45;
   }
 
   .stamp-sheet-card > div:nth-child(2) > p + p {
-    margin-top: 0.65rem;
+    margin-top: 0.55rem;
   }
 
-  .stamp-sheet-card > div:nth-child(3) {
-    margin-top: 1rem;
-    padding-top: 0.625rem;
+  .stamp-sheet-card > div:last-of-type {
+    margin-top: 0.85rem;
+    padding-top: 0.5rem;
+  }
+
+  .stamp-sheet-card > div:last-of-type a {
+    font-size: 1rem;
   }
 
   .stamp-sheet-card > p:last-child {
-    margin-top: 0.5rem;
+    margin-top: 0.45rem;
   }
 
   #postcardModal {
