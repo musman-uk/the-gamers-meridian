@@ -8,19 +8,25 @@
   <link rel="icon" type="image/jpeg" href="./src/assets/favicon.jpg" />
   <title>The Gamer's Meridian</title>
 
-  <!-- Instant FOUC Shield (prevents bare HTML before CSS paints) -->
+  <!-- Instant FOUC Shield (keeps html & body opaque #020617 before CSS/JS paints) -->
   <style>
-    html.is-loading body { opacity: 0 !important; background-color: #020617 !important; }
-    html, body { background-color: #020617; color: #f8fafc; margin: 0; padding: 0; overflow: hidden; }
+    :root { color-scheme: dark; background-color: #020617; }
+    html { width: 100%; height: 100%; background-color: #020617 !important; }
+    body { position: fixed; inset: 0; width: 100%; height: 100dvh; margin: 0; padding: 0; overflow: hidden; background-color: #020617 !important; color: #f8fafc; }
+    html.is-loading body > * { opacity: 0 !important; }
   </style>
   <noscript>
-    <style>html.is-loading body { opacity: 1 !important; }</style>
+    <style>html.is-loading body > * { opacity: 1 !important; }</style>
   </noscript>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:wght@600;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:wght@600;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" media="print" onload="this.media='all'">
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:wght@600;700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  </noscript>
   <link rel="stylesheet" href="./src/assets/style.css">
 </head>
 <body>
@@ -93,7 +99,6 @@
     </div>
   </aside>
 
- 
   <!-- Sender's Stamp Modal (Matching Prussian-Blue & Gold Stamp Sheet) -->
   <div id="stampModal" class="modal-overlay" aria-hidden="true">
     <div class="stamp-sheet-card max-w-lg w-[92%] px-6 pt-7 pb-6 sm:px-8 sm:pt-8 sm:pb-7 relative">
