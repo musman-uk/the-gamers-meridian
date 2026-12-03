@@ -1,6 +1,8 @@
 @import "tailwindcss";
 
 :root {
+  color-scheme: dark;
+
   /* Deep Observatory Space Palette */
   --bg-dark: #020617;
   --glass-bg: rgba(11, 16, 29, 0.88);
@@ -26,7 +28,13 @@
   --font-mono: 'JetBrains Mono', monospace;
 }
 
-html, body {
+html {
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-dark);
+}
+
+body {
   position: fixed;
   inset: 0;
   width: 100%;
@@ -738,7 +746,7 @@ html, body {
     top: 4rem;
   }
 
- .stamp-sheet-card {
+  .stamp-sheet-card {
     max-height: 92dvh;
     overflow-y: auto;
     padding: 1rem 1.5rem 0.85rem;
@@ -798,3 +806,4 @@ html, body {
     line-height: 1.3;
   }
 }
+```[cite: 1]
