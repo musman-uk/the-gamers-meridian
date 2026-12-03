@@ -163,7 +163,8 @@ export function initGlobe(locations, onSelectLocation) {
   camera.position.copy(getHomeCameraPosition(homeDist));
   applyCameraViewOffset(window.innerWidth, window.innerHeight);
 
-  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+  renderer.setClearColor(0x020617, 1);
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -255,6 +256,7 @@ export function initGlobe(locations, onSelectLocation) {
 
   window.addEventListener('resize', onResize);
 
+  renderer.render(scene, camera);
   requestAnimationFrame(animate);
 
   return {
