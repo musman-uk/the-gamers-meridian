@@ -36,9 +36,10 @@ A simplified view of how the website is being developed:
 
 ## Status
 
-Version `1.0.0` – Published  
+Version: `1.0.0` – Published  
+
+Release Date: 27<sup>th</sup> November 2026
 
 ---
 
 <sub>© Mohammed Usman</sub>
-
